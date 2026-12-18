@@ -6,6 +6,7 @@ import App from './App.tsx'
 const wakeUpUrls = [
   'https://first-server-there.onrender.com/general/awake',
   'https://wallet-8d2r.onrender.com/api/general/awake',
+  'https://https://pc-architect.vercel.app/api/awake',
 ]
 
 createRoot(document.getElementById('root')!).render(
