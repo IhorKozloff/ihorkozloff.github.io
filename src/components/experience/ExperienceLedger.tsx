@@ -13,7 +13,7 @@ export function ExperienceLedger({ entries }: { entries: readonly Experience[] }
             <th role="columnheader" id="experience-position" scope="col" className="w-[45%] px-4 py-3.5 lg:px-5 lg:py-4">Position</th>
           </tr>
         </thead>
-        {entries.map(({ id, company, position, startYear, endYear, responsibilities, color }) => (
+        {entries.map(({ id, company, position, startYear, endYear, responsibilities, techStack, color }) => (
           <tbody
             key={id}
             role="rowgroup"
@@ -34,14 +34,21 @@ export function ExperienceLedger({ entries }: { entries: readonly Experience[] }
                 {position}
               </td>
             </tr>
-            <tr role="row" className="block sm:table-row">
-              <td role="cell" colSpan={3} className="block border-t border-border/60 px-4 py-5 sm:table-cell sm:p-6 lg:p-7">
-                <h3 className="mb-3 text-xs font-semibold tracking-wider text-[#8490AF] uppercase">Responsibilities</h3>
-                <ul className="list-disc space-y-2 pl-5 text-sm leading-[1.6] text-text-secondary marker:text-(--experience-accent) lg:text-base">
-                  {responsibilities.map((responsibility) => <li key={responsibility}>{responsibility}</li>)}
-                </ul>
-              </td>
-            </tr>
+            {responsibilities && (
+              <tr role="row" className="block sm:table-row">
+                <td role="cell" colSpan={3} className="block border-t border-border/60 px-4 py-5 sm:table-cell sm:p-6 lg:p-7">
+                  <h3 className="mb-3 text-xs font-semibold tracking-wider text-[#8490AF] uppercase">Responsibilities</h3>
+                  <ul className="list-disc space-y-2 pl-5 text-sm leading-[1.6] text-text-secondary marker:text-(--experience-accent) lg:text-base">
+                    {responsibilities.map((responsibility) => <li key={responsibility}>{responsibility}</li>)}
+                  </ul>
+                  {techStack && (
+                    <p className="mt-4 wrap-anywhere text-sm leading-relaxed text-text-secondary lg:text-base">
+                      <strong className="font-semibold text-text-primary">Tech Stack</strong> {techStack.join(', ')}
+                    </p>
+                  )}
+                </td>
+              </tr>
+            )}
           </tbody>
         ))}
       </table>

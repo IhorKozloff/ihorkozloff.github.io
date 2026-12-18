@@ -1,21 +1,15 @@
-import { BrainCircuit, Cloud, CodeXml, Database, Monitor, Network, Palette, Server, Settings, ShieldCheck, Terminal, Workflow } from 'lucide-react'
+import { BrainCircuit, Monitor, Network, Server, ShieldCheck, Workflow } from 'lucide-react'
 import { skillCategories } from '../../data/skills'
 import { Container } from '../ui/Container'
 import { SectionHeading } from '../ui/SectionHeading'
 
 const categoryIcons = {
-  languages: CodeXml,
   frontend: Monitor,
-  styling: Palette,
+  state: Network,
   backend: Server,
-  databases: Database,
   testing: ShieldCheck,
-  cloud: Cloud,
-  algorithms: Workflow,
-  structures: Network,
-  build: Settings,
-  tools: Terminal,
   ai: BrainCircuit,
+  algorithms: Workflow,
 }
 
 export function TechnicalSkills() {

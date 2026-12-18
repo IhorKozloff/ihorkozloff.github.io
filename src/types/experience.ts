@@ -4,7 +4,8 @@ export type Experience = {
   position: string
   startYear: number
   endYear: number
-  responsibilities: readonly string[]
+  responsibilities?: readonly string[]
+  techStack?: readonly string[]
   color: {
     timeline: string
     accent: string
